@@ -93,10 +93,14 @@ A venda registra itens e reduz estoque. O caminho de finalização não envolve 
 - `relatorios.php` depende de `fpdf/fpdf.php` para PDF no servidor, mas a biblioteca não está versionada. Código de exportação no navegador também existe, sem resolver essa dependência.
 - `includes/config.php` usa nível administrativo numérico; `includes/auth.php` compara perfil textual. O comportamento depende do arquivo incluído pela página; revisar a duplicidade.
 - Há consultas montadas como texto SQL, sem suíte que comprove proteção uniforme contra injeção/CSRF.
-- O dump contém registros de clientes/funcionários e hashes de autenticação. A origem e o caráter fictício dos dados não foram comprovados; trate-os como potencialmente pessoais até revisão. Não utilizar as contas em produção nem reproduzir seus valores.
+- O SQL público atual não distribui registros de clientes, funcionários ou hashes. Versões anteriores do histórico podem contê-los; a limpeza do arquivo atual não revoga credenciais nem apaga o histórico.
 
 ## Ambiente, testes e evolução
 
 Requer PHP/MySQLi e MySQL/MariaDB local. A conexão está diretamente em `includes/config.php`, sem loader `.env`. Revise o dump antes de importar manualmente em banco isolado. Nenhum SQL, login ou venda foi executado nesta revisão; não há suíte automatizada ou deploy confirmado.
 
 Prioridades: dependência PDF, verificação de perfil, proteção de mutações e atomicidade de vendas/estoque. Não há licença versionada. Código existente não equivale a prontidão para produção.
+
+## Banco público sanitizado
+
+O SQL versionado preserva o esquema, mas não fornece clientes, funcionários, hashes de senha ou vendas vinculadas. Importe somente em banco local novo. Não há credencial padrão: para testar o login, crie um funcionário local com uma senha própria, gerando o hash com `password_hash` do PHP; nunca publique o hash ou reutilize contas reais. A remoção atual não elimina cópias de commits anteriores.
