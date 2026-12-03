@@ -42,9 +42,7 @@ CREATE TABLE `clientes` (
 -- Despejando dados para a tabela `clientes`
 --
 
-INSERT INTO `clientes` (`id`, `nome`, `email`, `telefone`, `cpf`, `endereco`, `data_nascimento`, `data_cadastro`) VALUES
-(1, 'marcelo Fastudo', 'marcelolindao240@gmail.com', '(21) 99843-6606', '21545679754', 'rua lindos e peludos numero 8', '2000-08-11', '2025-11-28 04:53:36'),
-(8, 'gabi', 'gabi@gmail.com', '(21) 99843-6606', '89208439704', 'oscvar ferreuira, 7', '2000-08-11', '2025-12-01 04:46:12');
+-- Dados pessoais e registros vinculados omitidos da versão pública.
 
 -- --------------------------------------------------------
 
@@ -67,9 +65,7 @@ CREATE TABLE `funcionarios` (
 -- Despejando dados para a tabela `funcionarios`
 --
 
-INSERT INTO `funcionarios` (`id`, `nome`, `email`, `senha`, `nivel`, `ativo`, `data_cadastro`, `nivel_acesso`) VALUES
-(1, 'GABRIEL SULIANO', 'gabrielsuliano240@gmail.com', '$2y$10$ECCSmAOZwRPIcKGQjC7a5O9bbXNTXp6gv3kEMeeR7TjcxaG0Cm5Pe', 'funcionario', 1, '2025-11-27 17:26:02', 2),
-(5, 'jair', 'jair123@gmail.com', '$2y$10$lZ36uuacSEO7b6lN3hxf0.QD/Kvo11RBlUu1A1yJVQDTcxT7MuWJq', 'funcionario', 1, '2025-12-01 02:04:58', 1);
+-- Dados pessoais e registros vinculados omitidos da versão pública.
 
 -- --------------------------------------------------------
 
@@ -121,10 +117,7 @@ CREATE TABLE `vendas` (
 -- Despejando dados para a tabela `vendas`
 --
 
-INSERT INTO `vendas` (`id`, `cliente_id`, `funcionario_id`, `data_venda`, `total_venda`, `forma_pagamento`, `parcelas`, `observacoes`) VALUES
-(1, 1, 1, '2025-11-28 04:55:41', 1240.00, 'cartao_credito', 3, ' | Parcelado em 3x de R$ 413,33'),
-(2, NULL, 5, '2025-12-01 04:24:59', 770.00, 'cartao_credito', 1, ''),
-(3, 8, 5, '2025-12-01 04:46:23', 100.00, 'cartao_debito', 1, '');
+-- Dados pessoais e registros vinculados omitidos da versão pública.
 
 -- --------------------------------------------------------
 
@@ -145,11 +138,7 @@ CREATE TABLE `venda_itens` (
 -- Despejando dados para a tabela `venda_itens`
 --
 
-INSERT INTO `venda_itens` (`id`, `venda_id`, `produto_id`, `quantidade`, `preco_unitario`, `subtotal`) VALUES
-(1, 1, 2, 5, 100.00, 500.00),
-(2, 1, 1, 2, 70.00, 140.00),
-(4, 2, 1, 11, 70.00, 770.00),
-(5, 3, 2, 1, 100.00, 100.00);
+-- Dados pessoais e registros vinculados omitidos da versão pública.
 
 --
 -- Índices para tabelas despejadas
